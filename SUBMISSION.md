@@ -23,7 +23,7 @@ https://github.com/ivxxbeats/DartLab-Genome instead.
 
 ## 2. GitHub Discussion #8 comment (post this)
 
-Post at: https://github.com/ivxxbeats/DartLab-Genome/discussions/8
+Posted: https://github.com/ivxxbeats/DartLab-Genome/discussions/8#discussioncomment-20810539
 
 ---
 
