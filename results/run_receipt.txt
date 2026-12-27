@@ -1,0 +1,24 @@
+RUN RECEIPT — DartLab Genome causal.estimate grid (LaLonde NSW/PSID)
+=====================================================================
+
+Script: scripts/la_londe_causal_field_test.py
+Runtime: Python 3.13.17, Windows 10
+Engine: DartLab commit 31a25e2038fe7c1e89965b9f1e69ca21f9af3a29 (tag v0.1.0-preview)
+causal.py SHA-256 (canonical LF): d854169ed8d7c5bbf63a3ed2dfdba8340973c77857abf65518656fdf8e415197
+Matches upstream SHA256SUMS.json: yes
+
+Exit code: 0
+Wall time: ~13 seconds
+Stderr: empty
+
+Grid: 2 datasets x 3 coarsening schemes x 256 covariate subsets = 1,536 causal.estimate calls
+  RCT_NSW:   estimated 153 / abstained 615 / specs 768
+  OBS_PSID1: estimated 156 / abstained 612 / specs 768
+
+RCT unadjusted estimate: $1,794.34 (error $0.00 vs $1,794.34 benchmark)
+OBS unadjusted estimate: -$15,204.78 (error $16,999.12 vs benchmark)
+Best OBS estimate: -$5,425.40 (married + re74, medium scheme; error $7,219.74)
+OBS specs within $1,000 of benchmark: 0 / 156
+
+Outputs: results/RESULTS.json, results/AGGREGATE.json, results/SUMMARY.txt
+Replay: deterministic — re-running the script reproduces RESULTS.json byte-for-byte.

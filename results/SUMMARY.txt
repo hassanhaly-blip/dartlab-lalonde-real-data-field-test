@@ -1,0 +1,81 @@
+DartLab Genome causal.estimate - LaLonde NSW/PSID real-data field test
+================================================================================
+DartLab commit: 31a25e2038fe7c1e89965b9f1e69ca21f9af3a29 (tag v0.1.0-preview)
+causal.py SHA-256: d854169ed8d7c5bbf63a3ed2dfdba8340973c77857abf65518656fdf8e415197
+Python: 3.13.17 | Platform: Windows-10-10.0.19045-SP0
+
+Raw data (outcome = 1978 real earnings, re78):
+  RCT_NSW: n=445 treated=185 control=260 treated_mean=$6,349.14 control_mean=$4,554.80 difference=$1,794.34
+  OBS_PSID1: n=2675 treated=185 control=2490 treated_mean=$6,349.14 control_mean=$21,553.92 difference=$-15,204.78
+Experimental benchmark (NSW RCT difference-in-means): $1,794.34
+Published Dehejia-Wahba benchmark: ~$1,794
+
+Engine call grid: all 2^8 adjustment subsets x 3 coarsening schemes x 2 datasets = 1536 calls
+
+dataset    scheme   k specs  est abst best_abs_err    best_est within_1k within_2.5k mean_overlap  best_covariates
+------------------------------------------------------------------------------------------------------------------
+RCT_NSW    coarse   0     1    1    0           $0      $1,794         1          1       1.0000  (none)
+RCT_NSW    coarse   1     8    8    0           $6      $1,789         8          8       1.0000  re74
+RCT_NSW    coarse   2    28   28    0           $1      $1,795        28         28       1.0000  black,hisp
+RCT_NSW    coarse   3    56   43   13           $7      $1,802        43         43       0.9994  black,hisp,married
+RCT_NSW    coarse   4    70   19   51          $53      $1,741        19         19       0.9966  age,black,married,re75
+RCT_NSW    coarse   5    56    3   53         $363      $1,431         3          3       0.9911  age,educ,married,nodegree,re74
+RCT_NSW    coarse   6    28    0   28          n/a         n/a         0          0       0.9822  (none)
+RCT_NSW    coarse   7     8    0    8          n/a         n/a         0          0       0.9699  (none)
+RCT_NSW    coarse   8     1    0    1          n/a         n/a         0          0       0.9551  (none)
+RCT_NSW    medium   0     1    1    0           $0      $1,794         1          1       1.0000  (none)
+RCT_NSW    medium   1     8    7    1          $27      $1,767         7          7       0.9997  married
+RCT_NSW    medium   2    28   13   15           $1      $1,795        13         13       0.9973  black,hisp
+RCT_NSW    medium   3    56   10   46           $7      $1,802        10         10       0.9899  black,hisp,married
+RCT_NSW    medium   4    70    2   68         $177      $1,618         2          2       0.9747  educ,hisp,married,nodegree
+RCT_NSW    medium   5    56    0   56          n/a         n/a         0          0       0.9520  (none)
+RCT_NSW    medium   6    28    0   28          n/a         n/a         0          0       0.9220  (none)
+RCT_NSW    medium   7     8    0    8          n/a         n/a         0          0       0.8862  (none)
+RCT_NSW    medium   8     1    0    1          n/a         n/a         0          0       0.8472  (none)
+RCT_NSW    fine     0     1    1    0           $0      $1,794         1          1       1.0000  (none)
+RCT_NSW    fine     1     8    7    1          $27      $1,767         7          7       0.9994  married
+RCT_NSW    fine     2    28    6   22           $1      $1,795         6          6       0.9923  black,hisp
+RCT_NSW    fine     3    56    4   52           $7      $1,802         4          4       0.9762  black,hisp,married
+RCT_NSW    fine     4    70    0   70          n/a         n/a         0          0       0.9493  (none)
+RCT_NSW    fine     5    56    0   56          n/a         n/a         0          0       0.9108  (none)
+RCT_NSW    fine     6    28    0   28          n/a         n/a         0          0       0.8612  (none)
+RCT_NSW    fine     7     8    0    8          n/a         n/a         0          0       0.8031  (none)
+RCT_NSW    fine     8     1    0    1          n/a         n/a         0          0       0.7416  (none)
+OBS_PSID1  coarse   0     1    1    0      $16,999    $-15,205         0          0       1.0000  (none)
+OBS_PSID1  coarse   1     8    8    0      $15,620    $-13,826         0          0       1.0000  married
+OBS_PSID1  coarse   2    28   28    0      $13,909    $-12,115         0          0       1.0000  educ,married
+OBS_PSID1  coarse   3    56   41   15      $13,227    $-11,432         0          0       0.9911  age,educ,married
+OBS_PSID1  coarse   4    70   21   49      $12,586    $-10,792         0          0       0.9557  age,educ,married,re75
+OBS_PSID1  coarse   5    56    4   52      $12,586    $-10,792         0          0       0.8841  age,educ,married,nodegree,re75
+OBS_PSID1  coarse   6    28    0   28          n/a         n/a         0          0       0.7800  (none)
+OBS_PSID1  coarse   7     8    0    8          n/a         n/a         0          0       0.6601  (none)
+OBS_PSID1  coarse   8     1    0    1          n/a         n/a         0          0       0.5551  (none)
+OBS_PSID1  medium   0     1    1    0      $16,999    $-15,205         0          0       1.0000  (none)
+OBS_PSID1  medium   1     8    8    0      $12,142    $-10,347         0          0       1.0000  re74
+OBS_PSID1  medium   2    28   13   15       $7,220     $-5,425         0          0       0.8704  married,re74
+OBS_PSID1  medium   3    56    7   49      $12,943    $-11,149         0          0       0.6983  educ,married,nodegree
+OBS_PSID1  medium   4    70    2   68      $15,997    $-14,203         0          0       0.5348  black,hisp,married,nodegree
+OBS_PSID1  medium   5    56    0   56          n/a         n/a         0          0       0.3885  (none)
+OBS_PSID1  medium   6    28    0   28          n/a         n/a         0          0       0.2674  (none)
+OBS_PSID1  medium   7     8    0    8          n/a         n/a         0          0       0.1855  (none)
+OBS_PSID1  medium   8     1    0    1          n/a         n/a         0          0       0.1331  (none)
+OBS_PSID1  fine     0     1    1    0      $16,999    $-15,205         0          0       1.0000  (none)
+OBS_PSID1  fine     1     8    7    1      $11,946    $-10,151         0          0       0.9787  re74
+OBS_PSID1  fine     2    28    9   19      $13,909    $-12,115         0          0       0.8066  married,nodegree
+OBS_PSID1  fine     3    56    4   52      $13,854    $-12,060         0          0       0.6004  hisp,married,nodegree
+OBS_PSID1  fine     4    70    1   69      $15,997    $-14,203         0          0       0.4184  black,hisp,married,nodegree
+OBS_PSID1  fine     5    56    0   56          n/a         n/a         0          0       0.2734  (none)
+OBS_PSID1  fine     6    28    0   28          n/a         n/a         0          0       0.1732  (none)
+OBS_PSID1  fine     7     8    0    8          n/a         n/a         0          0       0.1125  (none)
+OBS_PSID1  fine     8     1    0    1          n/a         n/a         0          0       0.0751  (none)
+
+Overall by dataset:
+  RCT_NSW: specs=768 estimated=153 abstained=615 best_abs_error=$0.00 best_estimate=$1,794.34 best_covariates=(none) within_$1k=153 within_$2.5k=153 better_than_unadjusted=0
+  OBS_PSID1: specs=768 estimated=156 abstained=612 best_abs_error=$7,219.74 best_estimate=$-5,425.40 best_covariates=married,re74 within_$1k=0 within_$2.5k=0 better_than_unadjusted=140
+
+Key references:
+  RCT unadjusted engine estimate: $1,794.34
+  PSID unadjusted engine estimate: $-15,204.78
+  PSID unadjusted error vs experimental benchmark: $16,999.12
+  PSID specifications within $1,000 of benchmark: 0 / 156 estimated
+  CPS-1 note: 185 treated + 15992 CPS-1 controls = 16177 rows, exceeding causal.estimate's 10000-row sample cap; CPS-1 was not part of the engine grid.
